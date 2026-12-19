@@ -1,0 +1,43 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "XREyeLogger",
+	"Description": "Real-time eye-tracking instrumentation for Android XR. Reads per-eye gaze through Google's Android XR Extensions, shows it on an in-headset display, and logs validity-labelled, drift-corrected CSV files that open in Excel.",
+	"Category": "Virtual Reality",
+	"CreatedBy": "Naser Alhouti and Shadan Altouq",
+	"CreatedByURL": "https://github.com/Nasser-GameDev",
+	"DocsURL": "https://github.com/Nasser-GameDev/XREyeLogger",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/Nasser-GameDev/XREyeLogger/issues",
+	"EngineVersion": "5.6.0",
+	"CanContainContent": true,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "XREyeLogger",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+		"Plugins": [
+		{
+			"Name": "OpenXR",
+			"Enabled": true
+		},
+		{
+			"Name": "AndroidXREyeTracking",
+			"Enabled": true
+		},
+		{
+			"Name": "HandInteraction",
+			"Enabled": true
+		},
+		{
+			"Name": "HandInteractionInputDevice",
+			"Enabled": true
+		}
+	]
+}
