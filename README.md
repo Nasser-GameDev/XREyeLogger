@@ -80,7 +80,29 @@ XREyeLogger reads per-eye gaze from Google's Android XR eye-tracking plugin, che
      Afterwards, `Plugins` should contain `AndroidXR`, `AndroidXREyeTracking`, `HandInteraction` and `HandInteractionInputDevice`. These commands take the latest version on `main`. To get the tested **1.0.0** release instead, add `--branch <tag>` to the `git clone` line, using the tag name shown on the repository's **Releases** page. If `sparse-checkout set` reports a missing folder, that version names it differently; check the folder names on GitHub for that tag.
    - **Why Hand Interaction?** The Galaxy XR is used with your hands. Without Google's Hand Interaction plugin the app has no hand input set up for the headset, and it crashes about a second after launch with *"Failed to wait on acquired swapchain image"*. XREyeLogger doesn't use hand data itself, but it lists Hand Interaction as a dependency so the plugin is always turned on and the app runs.
    - The first build compiles every plugin you add. On a PC with limited memory, compiling all of Google's plugins at once can fail with "paging file is too small" (see [Troubleshooting](#troubleshooting)). Start with the four required folders and `XREyeLogger`, then add the others a few at a time; each later build compiles only the new ones. If you already have Google's plugins compiled for the same engine version in another project, you can copy those folders *including* their `Binaries`, and they won't need to be compiled again.
-3. Download this repository (**Code → Download ZIP** on [github.com/Nasser-GameDev/XREyeLogger](https://github.com/Nasser-GameDev/XREyeLogger), or `git clone https://github.com/Nasser-GameDev/XREyeLogger.git` outside your project), and copy the inner `XREyeLogger` folder into the same `Plugins` folder:
+3. **Install XREyeLogger** into the same `Plugins` folder. Either:
+
+   - **With git:** in the terminal, still inside your project's `Plugins` folder, run:
+
+     **Command Prompt:**
+     ```bat
+     git clone --depth 1 https://github.com/Nasser-GameDev/XREyeLogger.git ..\_xrel_temp
+     move ..\_xrel_temp\XREyeLogger .
+     rmdir /s /q ..\_xrel_temp
+     ```
+
+     **Git Bash / MSYS:**
+     ```bash
+     git clone --depth 1 https://github.com/Nasser-GameDev/XREyeLogger.git ../_xrel_temp
+     mv ../_xrel_temp/XREyeLogger .
+     rm -rf ../_xrel_temp
+     ```
+
+     As with Google's plugins, the clone goes to a temporary folder next to `Plugins`, only the plugin folder is moved in, and the temporary folder is deleted.
+
+   - **Without git:** on [github.com/Nasser-GameDev/XREyeLogger](https://github.com/Nasser-GameDev/XREyeLogger), click **Code → Download ZIP**, unzip it, and copy the inner `XREyeLogger` folder (the one containing `XREyeLogger.uplugin`) into `Plugins`.
+
+   Afterwards `Plugins` should look like this:
    ```
    YourProject/
    └── Plugins/
